@@ -1,0 +1,26 @@
+# IEC 104 Collector Default Configuration
+
+node_name = "iec104-collector-1"
+
+[kafka]
+brokers = "kafka.mqm:9092"
+group_id = "iec104-collector"
+config_topic = "iec104.config"
+data_topic_prefix = "iec104.data"
+enable_data_forward = true
+
+[taos]
+dsn = "taos://user:password@host:6030/database"
+db_5s = "ctgphm_5s"
+db_1m = "ctgphm_1min"
+db_10m = "ctgphm_10min"
+db_15m = "ctgphm_15min"
+
+[redis]
+url = "redis://:password@redis-host:6379/0"
+
+[iec104]
+ack_threshold = 4
+test_timeout_secs = 10
+connect_timeout_secs = 30
+gi_interval_mins = 15
