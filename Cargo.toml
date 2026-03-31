@@ -1,0 +1,43 @@
+[package]
+name = "iec104_collector"
+version = "0.1.0"
+edition = "2021"
+authors = ["Sanxia Team"]
+description = "IEC 60870-5-104 protocol data collector service"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+bytes = "1"
+async-trait = "0.1"
+futures-util = "0.3"
+
+# Database (placeholder - uncomment when taos client is available)
+# taos = "0.5"
+
+# Message queue (requires librdkafka installed)
+# rdkafka = { version = "0.36", features = ["dynamic-linking"] }
+redis = { version = "0.25", features = ["tokio-comp", "connection-manager"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Utils
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
